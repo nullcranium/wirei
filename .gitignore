@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+
+# Project Output
+*.pcap
+session_log.json
+
+# OS
+.DS_Store
+Thumbs.db

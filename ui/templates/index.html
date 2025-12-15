@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wirei Traffic Monitor</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #58a6ff;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+        }
+
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3fb950;
+        }
+
+        .stat-label {
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            color: #8b949e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Wirei Live Monitor</h1>
+
+        <div class="card">
+            <div class="stat-label">Total Packets</div>
+            <div class="stat-value" id="total-packets">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Total Bytes</div>
+            <div class="stat-value" id="total-bytes">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Top Source IPs</h3>
+            <table id="top-ips">
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Packets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- . -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function fetchStats() {
+            try {
+                const response = await fetch('/stats');
+                const data = await response.json();
+
+                document.getElementById('total-packets').innerText = data.total_packets;
+                document.getElementById('total-bytes').innerText = data.total_bytes;
+
+                const tbody = document.querySelector('#top-ips tbody');
+                tbody.innerHTML = '';
+                data.top_ips.forEach(([ip, count]) => {
+                    const row = `<tr><td>${ip}</td><td>${count}</td></tr>`;
+                    tbody.innerHTML += row;
+                });
+            } catch (e) {
+                console.error("Error fetching stats:", e);
+            }
+        }
+
+        setInterval(fetchStats, 1000);
+        fetchStats();
+    </script>
+</body>
+
+</html>
