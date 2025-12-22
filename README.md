@@ -16,8 +16,8 @@ No external dependencies are required. The tool runs on standard Python 3 librar
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/nullcranium/aeris.git
-   cd aeris
+   git clone https://github.com/nullcranium/wirei.git
+   cd wirei
    ```
 
 2. Install dependencies:
